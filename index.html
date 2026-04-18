@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Smart Task Manager</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<style>
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    text-align: center;
+    background: linear-gradient(135deg, #fbc2eb, #a6c1ee);
+    color: #4b2c5e;
+    margin: 0;
+    padding: 0;
+}
+
+h1 {
+    font-size: 2.5em;
+    margin: 20px 0;
+    color: #6a0572;
+    text-shadow: 2px 2px 6px rgba(106, 5, 114, 0.2);
+}
+
+input {
+    padding: 12px;
+    width: 250px;
+    border: 2px solid #d291bc;
+    border-radius: 10px;
+    outline: none;
+    transition: 0.3s;
+    font-size: 1em;
+    background: #fff0f6;
+}
+
+input:focus {
+    border-color: #b565a7;
+    box-shadow: 0 0 10px rgba(181, 101, 167, 0.6);
+}
+
+button {
+    padding: 12px 18px;
+    margin: 8px;
+    border: none;
+    border-radius: 10px;
+    background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+    color: #4b2c5e;
+    font-size: 1em;
+    font-weight: bold;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+button:hover {
+    transform: scale(1.05);
+    box-shadow: 0 4px 12px rgba(75, 44, 94, 0.3);
+}
+
+li {
+    list-style: none;
+    margin: 12px;
+    padding: 12px;
+    background: rgba(255, 255, 255, 0.85);
+    border-radius: 10px;
+    font-size: 1.1em;
+    color: #4b2c5e;
+    transition: 0.3s;
+}
+
+li:hover {
+    background: #ffe6f7;
+    transform: translateY(-3px);
+    box-shadow: 0 4px 10px rgba(75, 44, 94, 0.2);
+}
+
+.completed {
+    text-decoration: line-through;
+    color: #a78eb2;
+    opacity: 0.7;
+}
+
+</style>
+<body>
+
+    <h1>Task Manager</h1>
+
+    <input type="text" id="taskInput" placeholder="Enter task...">
+    <button onclick="addTask()">Add</button>
+
+    <br><br>
+
+    <input type="text" id="searchInput" placeholder="Search task..." onkeyup="searchTask()">
+
+    <br><br>
+
+    <button onclick="filterTasks('all')">All</button>
+    <button onclick="filterTasks('completed')">Completed</button>
+    <button onclick="filterTasks('pending')">Pending</button>
+
+    <ul id="taskList"></ul>
+
+    <script src="project.js" defer></script>
+</body>
+</html>
